@@ -136,8 +136,8 @@ body { margin: 0; }
   </header>
 
   <section id="statuts">
-    <h2>Les dix statuts, et ce qui les fait changer</h2>
-    <p class="intro">Chaque flèche est une action sur la fiche mission. Sous la flèche : qui peut la faire. Une mission avance toujours de la demande vers l'archive, sauf deux boucles : la pause et la revisite.</p>
+    <h2>Les douze statuts, et ce qui les fait changer</h2>
+    <p class="intro">Chaque flèche est une action sur la fiche mission. Sous la flèche : qui peut la faire. Pour l'argent, c'est toujours le même duo : l'agent déclare « disponible » ce qu'il a collecté, le technicien confirme « reçu ». Une mission avance de la demande vers l'archive, sauf deux boucles : la pause et la revisite.</p>
     <figure>
       <div class="scroll">
         <svg viewBox="0 0 1120 756" role="img" aria-label="Schéma des statuts d'une mission : demande et planification, intervention sur site avec pause et revisite, puis facturation, paiement et archive. Chaque flèche indique l'action et qui peut la faire.">
@@ -155,25 +155,36 @@ body { margin: 0; }
 
           <!-- Phase 1 -->
           <path class="edge" marker-end="url(#ah)" d="M230,84 H810"/>
-          <text class="et mid" x="520" y="56">Planifier</text>
+          <text class="et mid" x="520" y="56">Planifier (sans acompte)</text>
           <text class="ew mid" x="520" y="71">Technicien · assistant</text>
 
-          <path class="edge" marker-end="url(#ah)" d="M145,124 V200 H435"/>
-          <text class="et mid" x="290" y="222">Demander l'acompte</text>
-          <text class="ew mid" x="290" y="236">Technicien</text>
-          <text class="em mid" x="290" y="250">@ e-mail à l'agent, qui collecte</text>
+          <path class="edge" marker-end="url(#ah)" d="M145,124 V200 H245"/>
+          <text class="et st" x="40" y="226">Demander l'acompte</text>
+          <text class="ew st" x="40" y="240">Technicien</text>
+          <text class="em st" x="40" y="254">@ e-mail à l'agent</text>
 
-          <path class="edge" marker-end="url(#ah)" d="M605,200 H760 V110 H810"/>
-          <text class="et end" x="750" y="140">Acompte reçu</text>
-          <text class="ew end" x="750" y="154">l'agent confirme, le tech planifie</text>
+          <path class="edge" marker-end="url(#ah)" d="M395,200 H495"/>
+          <text class="et mid" x="445" y="180">Déclarer</text>
+          <text class="ew mid" x="445" y="194">Agent · tech</text>
 
-          <path class="edge" marker-end="url(#ah)" d="M850,124 V274 H520 V330"/>
-          <text class="et mid" x="715" y="250">Démarrer l'intervention</text>
-          <text class="ew mid" x="715" y="264">Technicien · assistant</text>
+          <path class="edge" marker-end="url(#ah)" d="M645,200 H745"/>
+          <text class="et mid" x="695" y="180">Confirmer</text>
+          <text class="ew mid" x="695" y="194">Technicien</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M830,168 V124"/>
+          <text class="et end" x="822" y="140">Planifier</text>
+          <text class="ew end" x="822" y="154">Technicien · assistant</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M915,124 V274 H520 V330"/>
+          <text class="et mid" x="790" y="250">Démarrer l'intervention</text>
+          <text class="ew mid" x="790" y="264">Technicien · assistant</text>
 
           <g class="node"><rect x="60" y="60" width="170" height="64" rx="14"/><text class="nt" x="145" y="90">Demandée</text><text class="nc" x="145" y="108">demandee</text></g>
-          <g class="node wait"><rect x="435" y="168" width="170" height="64" rx="14"/><text class="nt" x="520" y="198">Attente d'acompte</text><text class="nc" x="520" y="216">attente_acompte</text></g>
-          <text class="rem" x="520" y="254">↻ rappel à l'agent après 3 jours</text>
+          <g class="node wait"><rect x="245" y="168" width="150" height="64" rx="14"/><text class="nt" x="320" y="198">Attente d'acompte</text><text class="nc" x="320" y="216">attente_acompte</text></g>
+          <text class="rem" x="320" y="254">↻ rappel à l'agent après 3 jours</text>
+          <g class="node wait"><rect x="495" y="168" width="150" height="64" rx="14"/><text class="nt" x="570" y="198">Acompte disponible</text><text class="nc" x="570" y="216">acompte_dispo</text></g>
+          <text class="em mid" x="570" y="254">@ e-mail au technicien</text>
+          <g class="node wait"><rect x="745" y="168" width="150" height="64" rx="14"/><text class="nt" x="820" y="198">Acompte reçu</text><text class="nc" x="820" y="216">acompte_recu</text></g>
           <g class="node"><rect x="810" y="60" width="170" height="64" rx="14"/><text class="nt" x="895" y="90">Planifiée</text><text class="nc" x="895" y="108">planifiee</text></g>
 
           <!-- Phase 2 -->
@@ -188,9 +199,10 @@ body { margin: 0; }
           <text class="et mid" x="707" y="334">Pièce manquante</text>
           <text class="ew mid" x="707" y="348">avec un motif · tech · assistant</text>
 
-          <path class="edge rev" marker-end="url(#ahg)" d="M940,330 V124"/>
-          <text class="et st" x="952" y="222">Planifier la revisite</text>
-          <text class="ew st" x="952" y="236">Technicien · assistant</text>
+          <path class="edge rev" marker-end="url(#ahg)" d="M965,330 V124"/>
+          <text class="et st" x="977" y="222">Planifier</text>
+          <text class="et st" x="977" y="236">la revisite</text>
+          <text class="ew st" x="977" y="250">Technicien · assistant</text>
 
           <path class="edge" marker-end="url(#ah)" d="M520,394 V452 H145 V512"/>
           <text class="et st" x="532" y="420">Terminer l'intervention</text>
@@ -203,12 +215,12 @@ body { margin: 0; }
 
           <!-- Phase 3 -->
           <path class="edge" marker-end="url(#ah)" d="M230,544 H435"/>
-          <text class="et mid" x="332" y="516">Facture prête</text>
+          <text class="et mid" x="332" y="516">Déclarer disponible</text>
           <text class="ew mid" x="332" y="530">Agent · technicien</text>
           <text class="em mid" x="332" y="566">@ e-mail au technicien</text>
 
           <path class="edge" marker-end="url(#ah)" d="M605,544 H810"/>
-          <text class="et mid" x="707" y="516">Enregistrer un paiement</text>
+          <text class="et mid" x="707" y="516">Confirmer le paiement reçu</text>
           <text class="ew mid" x="707" y="530">Technicien</text>
 
           <path class="edge" marker-end="url(#ah)" d="M825,576 C800,624 880,624 860,576"/>
@@ -234,14 +246,14 @@ body { margin: 0; }
         <span><span class="g">@</span>e-mail automatique</span>
         <span><span class="g" style="color:var(--gold)">↻</span>rappel envoyé chaque matin, une fois par semaine au plus</span>
       </div>
-      <figcaption>Le plus court : demandée, planifiée, sur site, terminée, paiement disponible, paiement reçu, archivée. Le chemin par l'acompte ajoute une étape avant la planification. La pause et la revisite font revenir la mission sur site ou en planification, sans rien perdre : le temps déjà passé est conservé.</figcaption>
+      <figcaption>Le plus court : demandée, planifiée, sur site, terminée, paiement disponible, paiement reçu, archivée. Avec un acompte, le technicien le demande, l'agent le déclare disponible, le technicien confirme l'avoir reçu, puis planifie. La pause et la revisite font revenir la mission sur site ou en planification, sans rien perdre : le temps déjà passé est conservé.</figcaption>
     </figure>
-    <p class="note">Les actions de chantier (pause, revisite, terminer) sont aussi permises à l'agent sur ses propres missions : l'application ne les réserve pas encore au technicien. Le statut <span class="mono">supprimee</span> existe dans le code, sans bouton dans l'interface.</p>
+    <p class="note">L'agent n'est pas sur le terrain : démarrer, pause, revisite et terminer sont réservés au technicien et à son assistant. Le statut <span class="mono">supprimee</span> existe dans le code, sans bouton dans l'interface.</p>
   </section>
 
   <section id="droits">
     <h2>Qui peut faire quoi</h2>
-    <p class="intro">La planification est réservée au technicien et à son assistant. La demande d'acompte et l'enregistrement d'un paiement sont réservés au technicien. Le reste de l'argent (acompte reçu, facture prête, archive) est refusé à l'assistant. Un patron ou un responsable d'agence n'agit sur la mission d'un autre que si le technicien l'a accordé, groupe par groupe.</p>
+    <p class="intro">Le technicien et son assistant sont sur le terrain et planifient. L'agent déclare l'acompte et le paiement « disponibles » ; le technicien seul les confirme « reçus ». L'assistant n'a aucun accès à l'argent. Un patron ou un responsable d'agence n'agit sur la mission d'un autre que si le technicien l'a accordé, groupe par groupe.</p>
     <div class="tbl">
       <table>
         <thead><tr><th>Action</th><th>Technicien</th><th>Assistant</th><th>Agent</th><th>Patron</th><th>Responsable d'agence</th><th>Client indépendant</th></tr></thead>
@@ -249,16 +261,16 @@ body { margin: 0; }
           <tr><td>Créer une mission<small>le technicien doit avoir créé un groupe</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td></tr>
           <tr><td>Partager avec un collègue<small>un agent de la même agence</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td></tr>
           <tr><td>Planifier, replanifier</td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
-          <tr><td>Chantier : démarrer, pause, tâches, matériaux, photos, terminer<small>et la facture : lignes, TVA</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td></tr>
+          <tr><td>Chantier : démarrer, pause, tâches, matériaux, photos, terminer<small>et la facture : lignes, TVA</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
           <tr><td>Demander un acompte<small>l'agent le reçoit par e-mail et le collecte</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
-          <tr><td>Acompte reçu, facture prête, archive</td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td></tr>
-          <tr><td>Enregistrer un paiement<small>et marquer la mission payée</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
+          <tr><td>Déclarer l'acompte ou le paiement « disponible », archiver<small>l'agent a collecté l'argent</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td></tr>
+          <tr><td>Confirmer l'acompte ou le paiement « reçu »<small>le technicien a récupéré l'argent</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
           <tr><td>Groupes, agences, entreprises, invitations</td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="keys"><span><span class="y">✓</span> oui</span><span><span class="p">◐</span> seulement si le technicien l'accorde, pour les missions des autres</span><span><span class="n">✗</span> non</span></div>
-    <p class="note">« Sur ses missions » : celles que l'agent a créées ou qu'on a partagées avec lui. Les entreprises du technicien (achats, frais) n'apparaissent à personne d'autre.</p>
+    <p class="note">Les entreprises du technicien (achats, frais) n'apparaissent à personne d'autre. Patron et responsable d'agence ne partagent une mission d'un autre que si le technicien l'a accordé.</p>
   </section>
 
   <section id="visibilite">
@@ -297,7 +309,7 @@ body { margin: 0; }
           <text class="rts" x="104" y="466">missions des autres groupes du technicien : vues par le technicien et son assistant</text>
         </svg>
       </div>
-      <figcaption>Un technicien ne voit jamais les missions d'un autre technicien. Un agent peut travailler avec deux techniciens : chacun ne voit que les missions faites pour lui.</figcaption>
+      <figcaption>Une mission peut aussi appartenir au technicien seul, sans groupe (client direct) : lui et son assistant la voient, personne d'autre. Un technicien ne voit jamais les missions d'un autre technicien. Un agent peut travailler avec deux techniciens : chacun ne voit que les missions faites pour lui.</figcaption>
     </figure>
 
     <figure>
@@ -340,7 +352,8 @@ body { margin: 0; }
         <tbody>
           <tr><td>Acompte demandé</td><td>l'agent qui a créé la mission</td><td>adresse, montant, propriétaire à appeler</td></tr>
           <tr><td>Intervention terminée</td><td>l'agent qui a créé la mission</td><td>récapitulatif : temps, matériaux, trajets, total</td></tr>
-          <tr><td>Facture prête (paiement disponible)</td><td>le technicien assigné</td><td>total, acompte versé, solde</td></tr>
+          <tr><td>Acompte disponible</td><td>le technicien assigné</td><td>adresse, montant à récupérer auprès de l'agent</td></tr>
+          <tr><td>Paiement disponible</td><td>le technicien assigné</td><td>total, acompte versé, solde</td></tr>
           <tr><td>Paiement partiel enregistré</td><td>l'agent qui a créé la mission</td><td>montant reçu, déjà reçu, reste à encaisser</td></tr>
           <tr><td>Rappel de paiement ou d'acompte</td><td>l'agent qui a créé la mission</td><td>chaque matin à 7 h UTC, après 7 jours (paiement) ou 3 jours (acompte), une fois par semaine au plus</td></tr>
           <tr><td>Invitation</td><td>l'invité</td><td>lien valable 7 jours, pour créer son compte ou rejoindre un autre technicien</td></tr>
@@ -354,10 +367,10 @@ body { margin: 0; }
   <section id="cas">
     <h2>Les cas particuliers</h2>
     <div class="cards">
-      <div class="card"><h3>Client indépendant</h3><p>Un propriétaire seul, sans agence. Il suit le même parcours qu'un agent et ne voit que ses missions. Le technicien le place dans un groupe sans patron pour garder ses missions privées.</p></div>
+      <div class="card"><h3>Client indépendant</h3><p>Un propriétaire seul, sans agence ni groupe. Ses missions appartiennent à son technicien seul : lui et son assistant les voient, personne d'autre.</p></div>
       <div class="card"><h3>Assistant</h3><p>N'appartient à aucun groupe : il dépend de son technicien et voit tout ce que celui-ci voit. Il planifie et travaille sur le chantier, sans toucher à l'argent ni à la configuration.</p></div>
-      <div class="card"><h3>Patron et responsable d'agence</h3><p>Voient tout leur périmètre. Sur la mission d'un autre agent, ils n'ont que les droits accordés par le technicien, et ne planifient jamais.</p></div>
-      <div class="card"><h3>Nouveau technicien</h3><p>Crée son espace seul, confirme son e-mail, crée son premier groupe avec une agence et un patron, puis invite ses agents. Les missions viennent ensuite.</p></div>
+      <div class="card"><h3>Patron et responsable d'agence</h3><p>Voient tout leur périmètre. Ils ne planifient pas et ne sont pas sur le terrain. Sur la mission d'un autre agent, ils n'ont que les droits accordés par le technicien.</p></div>
+      <div class="card"><h3>Nouveau technicien</h3><p>Crée son espace seul et confirme son e-mail. Il peut créer des missions tout de suite, qui lui appartiennent seul, puis monter ses groupes, ses agences et inviter ses agents.</p></div>
     </div>
   </section>
 </div>
