@@ -136,11 +136,11 @@ body { margin: 0; }
   </header>
 
   <section id="statuts">
-    <h2>Les douze statuts, et ce qui les fait changer</h2>
-    <p class="intro">Chaque flèche est une action sur la fiche mission. Sous la flèche : qui peut la faire. Pour l'argent, c'est toujours le même duo : l'agent déclare « disponible » ce qu'il a collecté, le technicien confirme « reçu ». Une mission avance de la demande vers l'archive, sauf deux boucles : la pause et la revisite.</p>
+    <h2>Les treize statuts, et ce qui les fait changer</h2>
+    <p class="intro">Chaque flèche est une action sur la fiche mission. Sous la flèche : qui peut la faire. Pour l'argent, c'est toujours le même duo : l'agent déclare « disponible » ce qu'il a collecté, le technicien confirme « reçu ». Un paiement partiel remet la mission en attente du solde, jusqu'au paiement total. Une mission avance de la demande vers l'archive, sauf deux boucles : la pause et la revisite.</p>
     <figure>
       <div class="scroll">
-        <svg viewBox="0 0 1120 756" role="img" aria-label="Schéma des statuts d'une mission : demande et planification, intervention sur site avec pause et revisite, puis facturation, paiement et archive. Chaque flèche indique l'action et qui peut la faire.">
+        <svg viewBox="0 0 1120 780" role="img" aria-label="Schéma des statuts d'une mission : demande et planification, intervention sur site avec pause et revisite, puis facturation, paiement et archive. Chaque flèche indique l'action et qui peut la faire.">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,1 L10,5 L0,9 z"/></marker>
             <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah g" d="M0,1 L10,5 L0,9 z"/></marker>
@@ -150,7 +150,7 @@ body { margin: 0; }
           <text class="bl" x="40" y="44">PHASE 1 · DEMANDE ET PLANIFICATION</text>
           <rect class="band" x="20" y="290" width="1080" height="170" rx="18"/>
           <text class="bl" x="40" y="314">PHASE 2 · INTERVENTION</text>
-          <rect class="band" x="20" y="466" width="1080" height="270" rx="18"/>
+          <rect class="band" x="20" y="466" width="1080" height="294" rx="18"/>
           <text class="bl end" x="1080" y="490">PHASE 3 · FACTURATION ET PAIEMENT</text>
 
           <!-- Phase 1 -->
@@ -223,10 +223,15 @@ body { margin: 0; }
           <text class="et mid" x="707" y="516">Confirmer le paiement reçu</text>
           <text class="ew mid" x="707" y="530">Technicien</text>
 
-          <path class="edge" marker-end="url(#ah)" d="M825,576 C800,624 880,624 860,576"/>
-          <text class="et end" x="798" y="612">Paiement partiel</text>
-          <text class="ew end" x="798" y="626">le solde reste ouvert</text>
-          <text class="em end" x="798" y="640">@ e-mail à l'agent</text>
+          <path class="edge" marker-end="url(#ah)" d="M480,576 V650"/>
+          <text class="et end" x="472" y="606">Paiement partiel</text>
+          <text class="ew end" x="472" y="620">Technicien</text>
+          <text class="em end" x="472" y="634">@ e-mail à l'agent</text>
+          <path class="edge" marker-end="url(#ah)" d="M560,650 V576"/>
+          <text class="et st" x="568" y="606">Déclarer disponible</text>
+          <text class="ew st" x="568" y="620">Agent · technicien</text>
+          <g class="node wait"><rect x="435" y="650" width="170" height="64" rx="14"/><text class="nt" x="520" y="680">Attente du solde</text><text class="nc" x="520" y="698">attente_solde</text></g>
+          <text class="rem" x="520" y="738">↻ rappel à l'agent après 7 jours</text>
 
           <path class="edge" marker-end="url(#ah)" d="M895,576 V650"/>
           <text class="et st" x="907" y="608">Archiver</text>
@@ -246,7 +251,7 @@ body { margin: 0; }
         <span><span class="g">@</span>e-mail automatique</span>
         <span><span class="g" style="color:var(--gold)">↻</span>rappel envoyé chaque matin, une fois par semaine au plus</span>
       </div>
-      <figcaption>Le plus court : demandée, planifiée, sur site, terminée, paiement disponible, paiement reçu, archivée. Avec un acompte, le technicien le demande, l'agent le déclare disponible, le technicien confirme l'avoir reçu, puis planifie. La pause et la revisite font revenir la mission sur site ou en planification, sans rien perdre : le temps déjà passé est conservé.</figcaption>
+      <figcaption>Le plus court : demandée, planifiée, sur site, terminée, paiement disponible, paiement reçu, archivée. Avec un acompte, le technicien le demande, l'agent le déclare disponible, le technicien confirme l'avoir reçu, puis planifie. Si le paiement n'est que partiel, la mission passe en attente du solde, puis repasse par « paiement disponible » jusqu'au paiement total. La pause et la revisite font revenir la mission sur site ou en planification, sans rien perdre : le temps déjà passé est conservé.</figcaption>
     </figure>
     <p class="note">L'agent n'est pas sur le terrain : démarrer, pause, revisite et terminer sont réservés au technicien et à son assistant. Le statut <span class="mono">supprimee</span> existe dans le code, sans bouton dans l'interface.</p>
   </section>
@@ -275,7 +280,7 @@ body { margin: 0; }
 
   <section id="visibilite">
     <h2>Qui voit quoi</h2>
-    <p class="intro">Chaque cercle élargit ce qu'on voit. L'agent reste au centre : il ne voit que ce qui est à lui ou ce qu'un collègue a décidé de lui partager. Ces limites sont appliquées par la base de données, pas seulement par l'écran.</p>
+    <p class="intro">Chaque cercle élargit ce qu'on voit. L'agent reste au centre : il ne voit que ce qui est à lui ou ce qu'un collègue a décidé de lui partager. Ces limites sont appliquées par la base de données, pas seulement par l'écran. Dans son périmètre, chacun suit les missions en lecture seule : la planification, le chantier en cours (tâches, sessions, photos) et la facture, sans pouvoir rien modifier.</p>
     <figure>
       <div class="scroll">
         <svg viewBox="0 0 900 490" role="img" aria-label="Quatre cercles emboîtés : l'agent voit ses missions et les missions partagées, le responsable d'agence voit toute son agence, le patron voit tout son groupe, le technicien et son assistant voient tous les groupes du technicien.">
@@ -354,7 +359,7 @@ body { margin: 0; }
           <tr><td>Intervention terminée</td><td>l'agent qui a créé la mission</td><td>récapitulatif : temps, matériaux, trajets, total</td></tr>
           <tr><td>Acompte disponible</td><td>le technicien assigné</td><td>adresse, montant à récupérer auprès de l'agent</td></tr>
           <tr><td>Paiement disponible</td><td>le technicien assigné</td><td>total, acompte versé, solde</td></tr>
-          <tr><td>Paiement partiel enregistré</td><td>l'agent qui a créé la mission</td><td>montant reçu, déjà reçu, reste à encaisser</td></tr>
+          <tr><td>Paiement partiel enregistré</td><td>l'agent qui a créé la mission</td><td>montant reçu, déjà reçu, reste à encaisser ; la mission repasse en attente du solde</td></tr>
           <tr><td>Rappel de paiement ou d'acompte</td><td>l'agent qui a créé la mission</td><td>chaque matin à 7 h UTC, après 7 jours (paiement) ou 3 jours (acompte), une fois par semaine au plus</td></tr>
           <tr><td>Invitation</td><td>l'invité</td><td>lien valable 7 jours, pour créer son compte ou rejoindre un autre technicien</td></tr>
           <tr><td>Confirmation de l'adresse e-mail</td><td>tout nouveau compte</td><td>sans elle, le compte ne voit aucune donnée</td></tr>
