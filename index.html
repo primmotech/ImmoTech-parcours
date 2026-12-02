@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Les statuts d'une mission ImmoTech, qui fait avancer chaque étape, qui voit quoi, et les e-mails automatiques.">
+<title>Parcours d'une mission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Concept : un schéma des statuts en trois phases (demande, chantier, paiement), puis des tableaux qui lisent le même parcours par rôle. */
+:root {
+  --bg: #F1F4F9; --surface: #FFFFFF; --band: #E7ECF4; --ink: #14233A; --ink2: #4B5D78; --line: #CBD3E0;
+  --lapis: #1E3A5F; --lapis-soft: #DCE6F5; --gold: #A9801F; --gold-soft: #F5ECD2;
+  --turq: #1B8479; --turq-soft: #D5EFEB; --terra: #B4483F;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1727; --surface: #15233A; --band: #1A2A45; --ink: #E7EDF7; --ink2: #9DB0CB; --line: #2E4263;
+    --lapis: #8DB3EC; --lapis-soft: #1F3558; --gold: #E0B85A; --gold-soft: #3A3217;
+    --turq: #4FC9BB; --turq-soft: #12383A; --terra: #E27D74; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1727; --surface: #15233A; --band: #1A2A45; --ink: #E7EDF7; --ink2: #9DB0CB; --line: #2E4263;
+  --lapis: #8DB3EC; --lapis-soft: #1F3558; --gold: #E0B85A; --gold-soft: #3A3217;
+  --turq: #4FC9BB; --turq-soft: #12383A; --terra: #E27D74; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.15; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink2); font-weight: 600; }
+.lead { max-width: 64ch; color: var(--ink2); font-size: 1.05rem; margin-top: 14px; }
+header { display: grid; gap: 6px; }
+section { margin-top: 64px; display: grid; gap: 18px; }
+.intro { max-width: 68ch; color: var(--ink2); }
+
+/* Distribution : les six rôles */
+.cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 28px; }
+.cast > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.cast b { font-family: var(--font-display); font-size: 1.02rem; display: block; margin-bottom: 2px; }
+.cast span { color: var(--ink2); font-size: 13.5px; }
+
+/* Figures */
+figure { margin: 0; display: grid; gap: 12px; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.scroll svg { display: block; width: 100%; min-width: 940px; height: auto; color: var(--ink); }
+figcaption { color: var(--ink2); font-size: 13.5px; max-width: 80ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--ink2); align-items: center; }
+.legend i { display: inline-block; width: 22px; height: 14px; border-radius: 5px; vertical-align: -2px; margin-right: 7px; border: 2px solid var(--line); background: var(--surface); }
+.legend i.w { border-color: var(--gold); }
+.legend i.k { border-color: var(--turq); background: var(--turq-soft); }
+.legend i.d { border-color: var(--lapis); background: var(--lapis-soft); }
+.legend .g { color: var(--turq); font-weight: 700; margin-right: 6px; }
+
+/* SVG */
+.band { fill: var(--band); }
+.bl { font: 600 11px var(--font-body); letter-spacing: .12em; fill: var(--ink2); }
+.node rect { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.node.wait rect { stroke: var(--gold); }
+.node.work rect { stroke: var(--turq); fill: var(--turq-soft); }
+.node.done rect { stroke: var(--lapis); fill: var(--lapis-soft); }
+.nt { font: 600 14.5px var(--font-display); fill: var(--ink); text-anchor: middle; }
+.nc { font: 400 10px var(--font-mono); fill: var(--ink2); text-anchor: middle; }
+.edge { fill: none; stroke: var(--ink2); stroke-width: 1.7; }
+.edge.rev { stroke: var(--gold); stroke-dasharray: 6 4; }
+.ah { fill: var(--ink2); }
+.ah.g { fill: var(--gold); }
+.et { font: 600 12.5px var(--font-body); fill: var(--ink); }
+.ew { font: 400 11.5px var(--font-body); fill: var(--ink2); }
+.em { font: 500 11.5px var(--font-body); fill: var(--turq); }
+.rem { font: 400 11px var(--font-body); fill: var(--gold); text-anchor: middle; }
+.mid { text-anchor: middle; } .end { text-anchor: end; } .st { text-anchor: start; }
+.ring { stroke: var(--lapis); stroke-opacity: .55; stroke-width: 1.5; fill: var(--lapis); }
+.rtt { font: 700 14.5px var(--font-display); fill: var(--ink); }
+.rts { font: 400 12.5px var(--font-body); fill: var(--ink2); }
+.ms { fill: var(--turq); } .ms.sh { fill: var(--turq-soft); stroke: var(--turq); stroke-width: 2; stroke-dasharray: 5 3; }
+.ms.ot { fill: var(--ink2); fill-opacity: .4; }
+.tenant { fill: var(--surface); stroke: var(--lapis); stroke-width: 2; }
+.pill { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 6 4; }
+
+/* Tableaux */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { padding: 11px 14px; text-align: center; border-bottom: 1px solid var(--line); }
+th { font: 600 12px var(--font-body); text-transform: uppercase; letter-spacing: .07em; color: var(--ink2); background: var(--band); position: sticky; top: 0; }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); min-width: 230px; z-index: 1; }
+th:first-child { background: var(--band); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 500; }
+td small { display: block; color: var(--ink2); font-weight: 400; font-size: 12.5px; }
+.y { color: var(--turq); font-weight: 700; font-size: 17px; }
+.p { color: var(--gold); font-weight: 700; font-size: 17px; }
+.n { color: var(--ink2); opacity: .55; font-size: 17px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--ink2); }
+.mono { font-family: var(--font-mono); font-size: 12.5px; }
+.left td { text-align: left; }
+.left th { text-align: left; }
+.left td:first-child { min-width: 0; }
+
+/* Cartes des cas particuliers */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card p { color: var(--ink2); font-size: 14px; }
+.note { color: var(--ink2); font-size: 13px; max-width: 84ch; }
+a { color: var(--lapis); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ImmoTech · cahier des charges</div>
+    <h1>Parcours d'une mission</h1>
+    <p class="lead">De la demande de l'agent au paiement du propriétaire : les statuts, qui fait avancer chaque étape, qui voit la mission, et ce qui part par e-mail.</p>
+    <div class="cast" role="list">
+      <div role="listitem"><b>Technicien</b><span>Propriétaire de l'espace. Crée groupes, agences, entreprises, invite tout le monde.</span></div>
+      <div role="listitem"><b>Assistant</b><span>Un technicien aux droits réduits : même vue, sans configuration ni paiements.</span></div>
+      <div role="listitem"><b>Agent</b><span>Rattaché à une ou plusieurs agences. Crée ses missions, les partage.</span></div>
+      <div role="listitem"><b>Patron</b><span>Un agent qui dirige un groupe d'agences et en voit toutes les missions.</span></div>
+      <div role="listitem"><b>Responsable d'agence</b><span>Un agent qui voit toutes les missions de son agence.</span></div>
+      <div role="listitem"><b>Client indépendant</b><span>Un propriétaire seul, sans agence, qui fait ce que fait un agent.</span></div>
+    </div>
+  </header>
+
+  <section id="statuts">
+    <h2>Les dix statuts, et ce qui les fait changer</h2>
+    <p class="intro">Chaque flèche est une action sur la fiche mission. Sous la flèche : qui peut la faire. Une mission avance toujours de la demande vers l'archive, sauf deux boucles : la pause et la revisite.</p>
+    <figure>
+      <div class="scroll">
+        <svg viewBox="0 0 1120 756" role="img" aria-label="Schéma des statuts d'une mission : demande et planification, intervention sur site avec pause et revisite, puis facturation, paiement et archive. Chaque flèche indique l'action et qui peut la faire.">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,1 L10,5 L0,9 z"/></marker>
+            <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah g" d="M0,1 L10,5 L0,9 z"/></marker>
+          </defs>
+
+          <rect class="band" x="20" y="20" width="1080" height="250" rx="18"/>
+          <text class="bl" x="40" y="44">PHASE 1 · DEMANDE ET PLANIFICATION</text>
+          <rect class="band" x="20" y="290" width="1080" height="170" rx="18"/>
+          <text class="bl" x="40" y="314">PHASE 2 · INTERVENTION</text>
+          <rect class="band" x="20" y="466" width="1080" height="270" rx="18"/>
+          <text class="bl end" x="1080" y="490">PHASE 3 · FACTURATION ET PAIEMENT</text>
+
+          <!-- Phase 1 -->
+          <path class="edge" marker-end="url(#ah)" d="M230,84 H810"/>
+          <text class="et mid" x="520" y="56">Planifier</text>
+          <text class="ew mid" x="520" y="71">Technicien · assistant</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M145,124 V200 H435"/>
+          <text class="et mid" x="290" y="222">Demander l'acompte</text>
+          <text class="ew mid" x="290" y="236">Technicien</text>
+          <text class="em mid" x="290" y="250">@ e-mail à l'agent, qui collecte</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M605,200 H760 V110 H810"/>
+          <text class="et end" x="750" y="140">Acompte reçu</text>
+          <text class="ew end" x="750" y="154">l'agent confirme, le tech planifie</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M850,124 V274 H520 V330"/>
+          <text class="et mid" x="715" y="250">Démarrer l'intervention</text>
+          <text class="ew mid" x="715" y="264">Technicien · assistant</text>
+
+          <g class="node"><rect x="60" y="60" width="170" height="64" rx="14"/><text class="nt" x="145" y="90">Demandée</text><text class="nc" x="145" y="108">demandee</text></g>
+          <g class="node wait"><rect x="435" y="168" width="170" height="64" rx="14"/><text class="nt" x="520" y="198">Attente d'acompte</text><text class="nc" x="520" y="216">attente_acompte</text></g>
+          <text class="rem" x="520" y="254">↻ rappel à l'agent après 3 jours</text>
+          <g class="node"><rect x="810" y="60" width="170" height="64" rx="14"/><text class="nt" x="895" y="90">Planifiée</text><text class="nc" x="895" y="108">planifiee</text></g>
+
+          <!-- Phase 2 -->
+          <path class="edge" marker-end="url(#ah)" d="M435,350 H230"/>
+          <text class="et mid" x="332" y="322">Mettre en pause</text>
+          <text class="ew mid" x="332" y="336">Technicien · assistant</text>
+          <path class="edge" marker-end="url(#ah)" d="M230,378 H435"/>
+          <text class="et mid" x="332" y="398">Reprendre</text>
+          <text class="ew mid" x="332" y="412">Technicien · assistant</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M605,362 H810"/>
+          <text class="et mid" x="707" y="334">Pièce manquante</text>
+          <text class="ew mid" x="707" y="348">avec un motif · tech · assistant</text>
+
+          <path class="edge rev" marker-end="url(#ahg)" d="M940,330 V124"/>
+          <text class="et st" x="952" y="222">Planifier la revisite</text>
+          <text class="ew st" x="952" y="236">Technicien · assistant</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M520,394 V452 H145 V512"/>
+          <text class="et st" x="532" y="420">Terminer l'intervention</text>
+          <text class="ew st" x="532" y="434">Technicien · assistant</text>
+          <text class="em st" x="532" y="448">@ récapitulatif à l'agent</text>
+
+          <g class="node wait"><rect x="60" y="330" width="170" height="64" rx="14"/><text class="nt" x="145" y="360">En pause</text><text class="nc" x="145" y="378">en_pause</text></g>
+          <g class="node work"><rect x="435" y="330" width="170" height="64" rx="14"/><text class="nt" x="520" y="360">Sur site</text><text class="nc" x="520" y="378">sur_site · chrono</text></g>
+          <g class="node wait"><rect x="810" y="330" width="170" height="64" rx="14"/><text class="nt" x="895" y="360">Attente de revisite</text><text class="nc" x="895" y="378">attente_revisite</text></g>
+
+          <!-- Phase 3 -->
+          <path class="edge" marker-end="url(#ah)" d="M230,544 H435"/>
+          <text class="et mid" x="332" y="516">Facture prête</text>
+          <text class="ew mid" x="332" y="530">Agent · technicien</text>
+          <text class="em mid" x="332" y="566">@ e-mail au technicien</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M605,544 H810"/>
+          <text class="et mid" x="707" y="516">Enregistrer un paiement</text>
+          <text class="ew mid" x="707" y="530">Technicien</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M825,576 C800,624 880,624 860,576"/>
+          <text class="et end" x="798" y="612">Paiement partiel</text>
+          <text class="ew end" x="798" y="626">le solde reste ouvert</text>
+          <text class="em end" x="798" y="640">@ e-mail à l'agent</text>
+
+          <path class="edge" marker-end="url(#ah)" d="M895,576 V650"/>
+          <text class="et st" x="907" y="608">Archiver</text>
+          <text class="ew st" x="907" y="622">solde à zéro</text>
+
+          <g class="node wait"><rect x="60" y="512" width="170" height="64" rx="14"/><text class="nt" x="145" y="542">Terminée, à payer</text><text class="nc" x="145" y="560">terminee_attente_paiement</text></g>
+          <text class="rem" x="145" y="598">↻ rappel à l'agent après 7 jours</text>
+          <g class="node wait"><rect x="435" y="512" width="170" height="64" rx="14"/><text class="nt" x="520" y="542">Paiement disponible</text><text class="nc" x="520" y="560">paiement_dispo</text></g>
+          <g class="node done"><rect x="810" y="512" width="170" height="64" rx="14"/><text class="nt" x="895" y="542">Paiement reçu</text><text class="nc" x="895" y="560">paiement_recu</text></g>
+          <g class="node done"><rect x="810" y="650" width="170" height="64" rx="14"/><text class="nt" x="895" y="680">Archivée</text><text class="nc" x="895" y="698">archivee</text></g>
+        </svg>
+      </div>
+      <div class="legend" aria-label="Légende">
+        <span><i class="w"></i>en attente de quelqu'un</span>
+        <span><i class="k"></i>au travail</span>
+        <span><i class="d"></i>payée, puis archivée</span>
+        <span><span class="g">@</span>e-mail automatique</span>
+        <span><span class="g" style="color:var(--gold)">↻</span>rappel envoyé chaque matin, une fois par semaine au plus</span>
+      </div>
+      <figcaption>Le plus court : demandée, planifiée, sur site, terminée, paiement disponible, paiement reçu, archivée. Le chemin par l'acompte ajoute une étape avant la planification. La pause et la revisite font revenir la mission sur site ou en planification, sans rien perdre : le temps déjà passé est conservé.</figcaption>
+    </figure>
+    <p class="note">Les actions de chantier (pause, revisite, terminer) sont aussi permises à l'agent sur ses propres missions : l'application ne les réserve pas encore au technicien. Le statut <span class="mono">supprimee</span> existe dans le code, sans bouton dans l'interface.</p>
+  </section>
+
+  <section id="droits">
+    <h2>Qui peut faire quoi</h2>
+    <p class="intro">La planification est réservée au technicien et à son assistant. La demande d'acompte et l'enregistrement d'un paiement sont réservés au technicien. Le reste de l'argent (acompte reçu, facture prête, archive) est refusé à l'assistant. Un patron ou un responsable d'agence n'agit sur la mission d'un autre que si le technicien l'a accordé, groupe par groupe.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Action</th><th>Technicien</th><th>Assistant</th><th>Agent</th><th>Patron</th><th>Responsable d'agence</th><th>Client indépendant</th></tr></thead>
+        <tbody>
+          <tr><td>Créer une mission<small>le technicien doit avoir créé un groupe</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td></tr>
+          <tr><td>Partager avec un collègue<small>un agent de la même agence</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td></tr>
+          <tr><td>Planifier, replanifier</td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
+          <tr><td>Chantier : démarrer, pause, tâches, matériaux, photos, terminer<small>et la facture : lignes, TVA</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td></tr>
+          <tr><td>Demander un acompte<small>l'agent le reçoit par e-mail et le collecte</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
+          <tr><td>Acompte reçu, facture prête, archive</td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="p" aria-hidden="true">◐</span><span class="sr">si le technicien l'accorde</span></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui, sur ses missions</span></td></tr>
+          <tr><td>Enregistrer un paiement<small>et marquer la mission payée</small></td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
+          <tr><td>Groupes, agences, entreprises, invitations</td><td><span class="y" aria-hidden="true">✓</span><span class="sr">oui</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td><td><span class="n" aria-hidden="true">✗</span><span class="sr">non</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="keys"><span><span class="y">✓</span> oui</span><span><span class="p">◐</span> seulement si le technicien l'accorde, pour les missions des autres</span><span><span class="n">✗</span> non</span></div>
+    <p class="note">« Sur ses missions » : celles que l'agent a créées ou qu'on a partagées avec lui. Les entreprises du technicien (achats, frais) n'apparaissent à personne d'autre.</p>
+  </section>
+
+  <section id="visibilite">
+    <h2>Qui voit quoi</h2>
+    <p class="intro">Chaque cercle élargit ce qu'on voit. L'agent reste au centre : il ne voit que ce qui est à lui ou ce qu'un collègue a décidé de lui partager. Ces limites sont appliquées par la base de données, pas seulement par l'écran.</p>
+    <figure>
+      <div class="scroll">
+        <svg viewBox="0 0 900 490" role="img" aria-label="Quatre cercles emboîtés : l'agent voit ses missions et les missions partagées, le responsable d'agence voit toute son agence, le patron voit tout son groupe, le technicien et son assistant voient tous les groupes du technicien.">
+          <rect class="ring" fill-opacity=".05" x="10" y="10" width="880" height="470" rx="26"/>
+          <rect class="ring" fill-opacity=".09" x="66" y="70" width="768" height="370" rx="22"/>
+          <rect class="ring" fill-opacity=".14" x="122" y="130" width="656" height="270" rx="18"/>
+          <rect class="ring" fill-opacity=".22" x="178" y="190" width="544" height="170" rx="14"/>
+
+          <text class="rtt" x="34" y="38">Technicien et assistant</text>
+          <text class="rts" x="34" y="56">voient toutes les missions de tous les groupes du technicien</text>
+          <text class="rtt" x="90" y="98">Patron</text>
+          <text class="rts" x="90" y="116">voit toutes les missions de son groupe</text>
+          <text class="rtt" x="146" y="158">Responsable d'agence</text>
+          <text class="rts" x="146" y="176">voit toutes les missions de son agence</text>
+          <text class="rtt" x="202" y="218">Agent et client indépendant</text>
+          <text class="rts" x="202" y="236">voient leurs missions, et celles qu'on partage avec eux</text>
+
+          <rect class="ms" x="210" y="266" width="48" height="34" rx="7"/>
+          <rect class="ms" x="266" y="266" width="48" height="34" rx="7"/>
+          <rect class="ms" x="322" y="266" width="48" height="34" rx="7"/>
+          <text class="rts" x="210" y="322">ses missions</text>
+          <rect class="ms sh" x="470" y="266" width="48" height="34" rx="7"/>
+          <text class="rts" x="470" y="322">partagée par un collègue de l'agence</text>
+
+          <rect class="ms ot" x="154" y="364" width="48" height="26" rx="6"/>
+          <rect class="ms ot" x="208" y="364" width="48" height="26" rx="6"/>
+          <text class="rts" x="270" y="382">missions de collègues non partagées : vues par le responsable, pas par l'agent</text>
+          <rect class="ms ot" x="98" y="408" width="48" height="26" rx="6"/>
+          <text class="rts" x="160" y="426">missions des autres agences du groupe : vues par le patron</text>
+          <rect class="ms ot" x="42" y="448" width="48" height="26" rx="6"/>
+          <text class="rts" x="104" y="466">missions des autres groupes du technicien : vues par le technicien et son assistant</text>
+        </svg>
+      </div>
+      <figcaption>Un technicien ne voit jamais les missions d'un autre technicien. Un agent peut travailler avec deux techniciens : chacun ne voit que les missions faites pour lui.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="scroll">
+        <svg viewBox="0 0 900 260" role="img" aria-label="Un agent travaille avec deux techniciens et choisit pour lequel il crée chaque mission. Chaque technicien ne voit que ses missions.">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+          <rect class="tenant" x="50" y="80" width="250" height="90" rx="14"/>
+          <text class="rtt" x="76" y="112">Agent</text>
+          <text class="rts" x="76" y="132">Agences Nord et Liège</text>
+          <text class="rts" x="76" y="150">un seul compte</text>
+
+          <rect class="tenant" x="580" y="20" width="290" height="90" rx="14"/>
+          <text class="rtt" x="604" y="52">Technicien A</text>
+          <text class="rts" x="604" y="72">Groupe Immo Hainaut</text>
+          <text class="rts" x="604" y="90">ne voit que ses missions</text>
+          <rect class="tenant" x="580" y="150" width="290" height="90" rx="14"/>
+          <text class="rtt" x="604" y="182">Technicien B</text>
+          <text class="rts" x="604" y="202">Groupe Immo Liège</text>
+          <text class="rts" x="604" y="220">ne voit que ses missions</text>
+
+          <path class="edge" marker-end="url(#ah2)" d="M300,110 C440,110 440,65 580,65"/>
+          <text class="et mid" x="440" y="72">mission pour A</text>
+          <path class="edge" marker-end="url(#ah2)" d="M300,140 C440,140 440,195 580,195"/>
+          <text class="et mid" x="440" y="190">mission pour B</text>
+
+          <rect class="pill" x="50" y="196" width="250" height="36" rx="18"/>
+          <text class="rts mid" x="175" y="219">choisit « Pour qui ? » à la création</text>
+        </svg>
+      </div>
+      <figcaption>Quand un deuxième technicien invite un agent qui a déjà un compte, l'agent ouvre le lien, saisit son mot de passe et rejoint ce technicien. Il n'y a ni nouveau compte, ni doublon.</figcaption>
+    </figure>
+  </section>
+
+  <section id="emails">
+    <h2>Ce qui part par e-mail</h2>
+    <p class="intro">Aucun e-mail ne va au locataire ni au propriétaire.</p>
+    <div class="tbl">
+      <table class="left">
+        <thead><tr><th>Quand</th><th>À qui</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td>Acompte demandé</td><td>l'agent qui a créé la mission</td><td>adresse, montant, propriétaire à appeler</td></tr>
+          <tr><td>Intervention terminée</td><td>l'agent qui a créé la mission</td><td>récapitulatif : temps, matériaux, trajets, total</td></tr>
+          <tr><td>Facture prête (paiement disponible)</td><td>le technicien assigné</td><td>total, acompte versé, solde</td></tr>
+          <tr><td>Paiement partiel enregistré</td><td>l'agent qui a créé la mission</td><td>montant reçu, déjà reçu, reste à encaisser</td></tr>
+          <tr><td>Rappel de paiement ou d'acompte</td><td>l'agent qui a créé la mission</td><td>chaque matin à 7 h UTC, après 7 jours (paiement) ou 3 jours (acompte), une fois par semaine au plus</td></tr>
+          <tr><td>Invitation</td><td>l'invité</td><td>lien valable 7 jours, pour créer son compte ou rejoindre un autre technicien</td></tr>
+          <tr><td>Confirmation de l'adresse e-mail</td><td>tout nouveau compte</td><td>sans elle, le compte ne voit aucune donnée</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Les rappels ne tiennent pas encore compte du patron ni des droits de relance que le technicien peut lui accorder.</p>
+  </section>
+
+  <section id="cas">
+    <h2>Les cas particuliers</h2>
+    <div class="cards">
+      <div class="card"><h3>Client indépendant</h3><p>Un propriétaire seul, sans agence. Il suit le même parcours qu'un agent et ne voit que ses missions. Le technicien le place dans un groupe sans patron pour garder ses missions privées.</p></div>
+      <div class="card"><h3>Assistant</h3><p>N'appartient à aucun groupe : il dépend de son technicien et voit tout ce que celui-ci voit. Il planifie et travaille sur le chantier, sans toucher à l'argent ni à la configuration.</p></div>
+      <div class="card"><h3>Patron et responsable d'agence</h3><p>Voient tout leur périmètre. Sur la mission d'un autre agent, ils n'ont que les droits accordés par le technicien, et ne planifient jamais.</p></div>
+      <div class="card"><h3>Nouveau technicien</h3><p>Crée son espace seul, confirme son e-mail, crée son premier groupe avec une agence et un patron, puis invite ses agents. Les missions viennent ensuite.</p></div>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
