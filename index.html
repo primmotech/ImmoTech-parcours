@@ -253,7 +253,7 @@ body { margin: 0; }
       </div>
       <figcaption>Le plus court : demandée, planifiée, sur site, terminée, paiement disponible, paiement reçu, archivée. Avec un acompte, le technicien le demande, l'agent le déclare disponible, le technicien confirme l'avoir reçu, puis planifie. Si le paiement n'est que partiel, la mission passe en attente du solde, puis repasse par « paiement disponible » jusqu'au paiement total. La pause et la revisite font revenir la mission sur site ou en planification, sans rien perdre : le temps déjà passé est conservé.</figcaption>
     </figure>
-    <p class="note">L'agent n'est pas sur le terrain : démarrer, pause, revisite et terminer sont réservés au technicien et à son assistant. Le statut <span class="mono">supprimee</span> existe dans le code, sans bouton dans l'interface.</p>
+    <p class="note">L'agent n'est pas sur le terrain : démarrer, pause, revisite et terminer sont réservés au technicien et à son assistant. On ne change de technicien que tant que la mission est « demandée » : ensuite ses tarifs sont figés dans la mission. Le statut <span class="mono">supprimee</span> existe dans le code, sans bouton dans l'interface.</p>
   </section>
 
   <section id="droits">
